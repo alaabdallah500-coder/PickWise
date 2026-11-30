@@ -1,0 +1,178 @@
+
+body {
+    background-color: #F8FAFC;
+    color: #0F172A;
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+header {
+    background-color: white;
+    padding: 15px 6%;
+    border-bottom: 1px solid #eeeeee;
+}
+
+header h2 {
+    color: #3B82F6;
+    display: inline-block;
+}
+
+nav {
+    float: right;
+    margin-top: 22px;
+}
+
+nav a {
+    color: #0F172A;
+    text-decoration: none;
+    margin-left: 15px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #3B82F6;
+}
+
+.hero {
+    background-color: #EAF2FF;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.hero h1 {
+    font-size: 40px;
+}
+
+.hero p {
+    color: #64748B;
+    font-size: 17px;
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+.card {
+    background-color: white;
+    padding: 22px;
+    margin: 15px 0;
+    border-radius: 10px;
+    border: 1px solid #E2E8F0;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+h2 {
+    color: #3B82F6;
+}
+
+button {
+    background-color: #3B82F6;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background-color: #2563EB;
+}
+
+input, select {
+    width: 100%;
+    padding: 11px;
+    margin-top: 7px;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    box-sizing: border-box;
+    background-color: white;
+}
+
+label {
+    display: block;
+    margin-top: 18px;
+    font-weight: bold;
+}
+
+.price {
+    color: #3B82F6;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.small {
+    color: #64748B;
+    font-size: 13px;
+}
+
+footer {
+    background-color: #0F172A;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 35px;
+}
+
+footer p {
+    margin: 5px;
+}
+
+a {
+    color: #3B82F6;
+}
+
+body.dark {
+    background-color: #111827;
+    color: #F8FAFC;
+}
+
+body.dark header,
+body.dark .card {
+    background-color: #1F2937;
+    color: #F8FAFC;
+    border-color: #374151;
+}
+
+body.dark nav a {
+    color: #F8FAFC;
+}
+
+body.dark input,
+body.dark select {
+    background-color: #374151;
+    color: white;
+    border-color: #64748B;
+}
+
+body.dark .hero {
+    background-color: #1E3A5F;
+}
+
+body.dark .hero p,
+body.dark .small {
+    color: #CBD5E1;
+}
+
+@media screen and (max-width: 700px) {
+    nav {
+        float: none;
+        margin: 10px 0;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+}
