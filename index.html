@@ -6,7 +6,7 @@
 
     <style>
         body {
-            background-color: white;
+            background-color: #F8FAFC;
             font-family: Arial;
             margin: 0;
             color: #0F172A;
@@ -14,18 +14,27 @@
 
         header {
             background-color: white;
-            padding: 20px;
+            padding: 15px 8%;
             border-bottom: 1px solid #eeeeee;
         }
 
-        h2 {
+        header h2 {
             color: #3B82F6;
+            display: inline-block;
+        }
+
+        header a {
+            float: right;
+            margin-top: 25px;
+            margin-left: 20px;
+            text-decoration: none;
+            color: #0F172A;
         }
 
         .hero {
-            background-color: #F1F6FF;
+            background-color: #EAF2FF;
             text-align: center;
-            padding: 70px 20px;
+            padding: 65px 20px;
         }
 
         .hero h1 {
@@ -41,21 +50,115 @@
             background-color: #3B82F6;
             color: white;
             border: none;
-            padding: 13px 25px;
+            padding: 12px 22px;
             border-radius: 7px;
             cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #2563EB;
+        }
+
+        .section {
+            padding: 45px 8%;
+            text-align: center;
+        }
+
+        .section h2 {
+            color: #3B82F6;
+        }
+
+        .finder {
+            background-color: white;
+            max-width: 600px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000010;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #CBD5E1;
+            border-radius: 6px;
+            box-sizing: border-box;
+            background-color: white;
+        }
+
+        .results {
+            margin-top: 30px;
+        }
+
+        .product {
+            background-color: white;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            padding: 18px;
+            margin: 15px 0;
+            text-align: left;
+        }
+
+        .product h3 {
+            color: #0F172A;
+        }
+
+        .price {
+            color: #3B82F6;
+            font-weight: bold;
+            font-size: 19px;
+        }
+
+        .compare {
+            margin-top: 10px;
+        }
+
+        .compare-box {
+            background-color: #EAF2FF;
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 20px;
         }
 
         .about {
-            text-align: center;
-            padding: 50px 20px;
+            background-color: white;
+        }
+
+        .small-text {
+            color: #64748B;
+            font-size: 13px;
         }
 
         footer {
             background-color: #0F172A;
             color: white;
             text-align: center;
-            padding: 20px;
+            padding: 22px;
+        }
+
+        @media screen and (max-width: 600px) {
+            header a {
+                float: none;
+                display: inline-block;
+                margin: 5px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .section {
+                padding: 30px 5%;
+            }
         }
     </style>
 </head>
@@ -64,30 +167,93 @@
 
     <header>
         <h2>✦ PickWise</h2>
+
+        <a href="#about">About</a>
+        <a href="#finder">Product Finder</a>
     </header>
 
     <div class="hero">
         <h1>Choose Smarter. Shop Better.</h1>
 
         <p>
-            Find the products that match your budget,
+            Find products that match your budget,
             needs and personal preferences.
         </p>
 
-        <br>
-
-        <button onclick="alert('Welcome to PickWise!')">
-            Get Started
-        </button>
+        <a href="#finder">
+            <button>Get Started</button>
+        </a>
     </div>
 
-    <div class="about">
+    <div class="section about" id="about">
         <h2>What is PickWise?</h2>
 
         <p>
-            PickWise helps users make better purchasing
-            decisions by comparing products based on
-            their budget, needs and preferences.
+            PickWise helps people make better purchasing
+            decisions by comparing products.
+        </p>
+
+        <p>
+            Enter your budget and choose what matters
+            most to you. PickWise will help you find
+            a suitable product.
+        </p>
+    </div>
+
+    <div class="section" id="finder">
+        <h2>Find Your Product</h2>
+
+        <p>
+            Tell us what you are looking for.
+        </p>
+
+        <div class="finder">
+
+            <label for="category">Product Category</label>
+
+            <select id="category">
+                <option value="all">All Categories</option>
+                <option value="phones">Phones</option>
+                <option value="laptops">Laptops</option>
+                <option value="headphones">Headphones</option>
+                <option value="gaming">Gaming</option>
+            </select>
+
+            <label for="budget">Your Budget (JD)</label>
+
+            <input type="number" id="budget"
+                placeholder="Example: 300" min="1">
+
+            <label for="priority">What matters most to you?</label>
+
+            <select id="priority">
+                <option value="price">Lowest Price</option>
+                <option value="performance">Best Performance</option>
+                <option value="rating">Highest Rating</option>
+            </select>
+
+            <button onclick="findProducts()">Find Products</button>
+
+            <button onclick="resetFinder()"
+                style="background-color:#64748B;">
+                Reset
+            </button>
+
+        </div>
+
+        <div class="results" id="results">
+            <p>Choose your preferences to see product recommendations.</p>
+        </div>
+
+        <div class="compare-box" id="compareBox">
+            <h3>Product Comparison</h3>
+            <p>Select two products from your results to compare them.</p>
+            <div id="comparison"></div>
+        </div>
+
+        <p class="small-text">
+            Note: Product information and prices are sample data
+            created for this project.
         </p>
     </div>
 
@@ -95,6 +261,290 @@
         <p>© 2026 PickWise</p>
         <p>Choose Smarter. Shop Better.</p>
     </footer>
+
+    <script>
+
+        // Sample products used by PickWise
+
+        var products = [
+            {
+                name: "Samsung Galaxy A55",
+                category: "phones",
+                price: 280,
+                performance: 8,
+                rating: 4.5
+            },
+            {
+                name: "iPhone 13",
+                category: "phones",
+                price: 350,
+                performance: 9,
+                rating: 4.7
+            },
+            {
+                name: "Xiaomi Redmi Note 13",
+                category: "phones",
+                price: 170,
+                performance: 7,
+                rating: 4.3
+            },
+            {
+                name: "Lenovo IdeaPad 3",
+                category: "laptops",
+                price: 320,
+                performance: 7,
+                rating: 4.2
+            },
+            {
+                name: "ASUS TUF Gaming",
+                category: "laptops",
+                price: 650,
+                performance: 9,
+                rating: 4.6
+            },
+            {
+                name: "HP Laptop 15",
+                category: "laptops",
+                price: 250,
+                performance: 6,
+                rating: 4.1
+            },
+            {
+                name: "Sony WH-CH720N",
+                category: "headphones",
+                price: 85,
+                performance: 8,
+                rating: 4.6
+            },
+            {
+                name: "JBL Tune 510BT",
+                category: "headphones",
+                price: 35,
+                performance: 6,
+                rating: 4.3
+            },
+            {
+                name: "HyperX Cloud II",
+                category: "gaming",
+                price: 75,
+                performance: 9,
+                rating: 4.7
+            },
+            {
+                name: "Logitech G305 Mouse",
+                category: "gaming",
+                price: 40,
+                performance: 8,
+                rating: 4.5
+            }
+        ];
+
+        var selectedProducts = [];
+
+        // Find products that match the user's choices
+
+        function findProducts() {
+
+            var category = document.getElementById("category").value;
+
+            var budget = Number(document.getElementById("budget").value);
+
+            var priority = document.getElementById("priority").value;
+
+            var results = document.getElementById("results");
+
+            if (budget <= 0) {
+                results.innerHTML = "<p>Please enter a valid budget.</p>";
+                return;
+            }
+
+            var matches = [];
+
+            for (var i = 0; i < products.length; i++) {
+
+                if (products[i].price <= budget &&
+                    (category == "all" || products[i].category == category)) {
+
+                    matches.push(products[i]);
+
+                }
+            }
+
+            // Sort the products based on the user's priority
+
+            if (priority == "price") {
+                matches.sort(function(a, b) {
+                    return a.price - b.price;
+                });
+            }
+
+            if (priority == "performance") {
+                matches.sort(function(a, b) {
+                    return b.performance - a.performance;
+                });
+            }
+
+            if (priority == "rating") {
+                matches.sort(function(a, b) {
+                    return b.rating - a.rating;
+                });
+            }
+
+            selectedProducts = [];
+
+            showProducts(matches, priority);
+        }
+
+        // Display the matching products
+
+        function showProducts(matches, priority) {
+
+            var results = document.getElementById("results");
+
+            if (matches.length == 0) {
+                results.innerHTML =
+                    "<h3>No matching products found.</h3>" +
+                    "<p>Try increasing your budget or changing the category.</p>";
+                return;
+            }
+
+            var text = "<h2>Recommended Products</h2>";
+
+            text += "<p>We found " + matches.length +
+                " products that match your budget.</p>";
+
+            for (var i = 0; i < matches.length; i++) {
+
+                var product = matches[i];
+
+                var reason = "";
+
+                if (priority == "price") {
+                    reason = "This product has the lowest price compared to the other results.";
+                }
+
+                if (priority == "performance") {
+                    reason = "This product has strong performance for your budget.";
+                }
+
+                if (priority == "rating") {
+                    reason = "This product has one of the highest ratings in your results.";
+                }
+
+                text += `
+                    <div class="product">
+                        <h3>${product.name}</h3>
+
+                        <p class="price">${product.price} JD</p>
+
+                        <p>Performance: ${product.performance}/10</p>
+
+                        <p>Rating: ${product.rating}/5</p>
+
+                        <p><b>Why this product?</b> ${reason}</p>
+
+                        <label class="compare">
+                            <input type="checkbox"
+                                style="width:auto;"
+                                onchange="selectForComparison('${product.name}')">
+                            Add to comparison
+                        </label>
+                    </div>
+                `;
+            }
+
+            results.innerHTML = text;
+        }
+
+        // Add or remove products from comparison
+
+        function selectForComparison(name) {
+
+            var found = products.find(function(product) {
+                return product.name == name;
+            });
+
+            var alreadySelected = selectedProducts.some(function(product) {
+                return product.name == name;
+            });
+
+            if (alreadySelected) {
+
+                selectedProducts = selectedProducts.filter(function(product) {
+                    return product.name != name;
+                });
+
+            } else {
+
+                if (selectedProducts.length >= 2) {
+                    alert("You can only compare two products at a time.");
+                    findProducts();
+                    return;
+                }
+
+                selectedProducts.push(found);
+            }
+
+            showComparison();
+        }
+
+        // Show the comparison between two products
+
+        function showComparison() {
+
+            var comparison = document.getElementById("comparison");
+
+            if (selectedProducts.length == 0) {
+                comparison.innerHTML = "No products selected yet.";
+                return;
+            }
+
+            if (selectedProducts.length == 1) {
+                comparison.innerHTML =
+                    "Selected: " + selectedProducts[0].name +
+                    ". Choose one more product.";
+                return;
+            }
+
+            var first = selectedProducts[0];
+            var second = selectedProducts[1];
+
+            comparison.innerHTML = `
+                <h3>${first.name} vs ${second.name}</h3>
+
+                <p>${first.name}: ${first.price} JD</p>
+                <p>${second.name}: ${second.price} JD</p>
+
+                <p>${first.name} performance: ${first.performance}/10</p>
+                <p>${second.name} performance: ${second.performance}/10</p>
+
+                <p>${first.name} rating: ${first.rating}/5</p>
+                <p>${second.name} rating: ${second.rating}/5</p>
+
+                <b>Comparison complete!</b>
+            `;
+        }
+
+        // Reset the product finder
+
+        function resetFinder() {
+
+            document.getElementById("category").value = "all";
+
+            document.getElementById("budget").value = "";
+
+            document.getElementById("priority").value = "price";
+
+            document.getElementById("results").innerHTML =
+                "<p>Choose your preferences to see product recommendations.</p>";
+
+            selectedProducts = [];
+
+            document.getElementById("comparison").innerHTML =
+                "No products selected yet.";
+        }
+
+    </script>
 
 </body>
 </html>
