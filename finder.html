@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PickWise - Product Finder</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+<body>
+
+<header>
+    <h2>✦ PickWise</h2>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="finder.html">Product Finder</a>
+        <a href="compare.html">Compare</a>
+        <a href="faq.html">FAQ</a>
+        <a href="settings.html">Settings</a>
+        <a href="about.html">About</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h1>Product Finder</h1>
+    <p>Enter your preferences to find suitable products.</p>
+
+    <div class="card">
+        <label for="category">Choose a category</label>
+        <select id="category">
+            <option value="All">All Categories</option>
+            <option value="Phones">Phones</option>
+            <option value="Laptops">Laptops</option>
+            <option value="Headphones">Headphones</option>
+            <option value="Gaming">Gaming</option>
+        </select>
+
+        <label for="budget">Your budget (JD)</label>
+        <input type="number" id="budget" placeholder="Enter your budget" min="1">
+
+        <label for="priority">What matters most?</label>
+        <select id="priority">
+            <option value="price">Lowest Price</option>
+            <option value="performance">Best Performance</option>
+            <option value="rating">Highest Rating</option>
+        </select>
+
+        <button onclick="findProducts()">Find Products</button>
+    </div>
+
+    <div id="results">
+        <p>Your recommendations will appear here.</p>
+    </div>
+
+    <p class="small">Prices are sample data for this project, not live shop prices.</p>
+</div>
+
+<footer>
+    <p>© 2026 PickWise</p>
+</footer>
+
+</body>
+</html>
